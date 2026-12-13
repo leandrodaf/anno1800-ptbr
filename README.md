@@ -1,5 +1,7 @@
 # Anno 1800 em Português do Brasil 🇧🇷
 
+![Anno 1800 — Tradução completa em português do Brasil](assets/logo.jpg)
+
 Tradução **completa** do Anno 1800 para **português do Brasil**: jogo base, todas as DLCs, campanha, missões, diálogos, jornais, itens e menus. São **58.682 textos**, todos traduzidos.
 
 ## ⬇️ [Clique aqui para baixar a tradução](https://github.com/leandrodaf/anno1800-ptbr/releases/latest/download/Traducao-PTBR-Anno1800.zip)
@@ -46,6 +48,9 @@ Documentos
 
 ### 5. Escolha o idioma
 Em **Opções → Idioma**, escolha **Português (Brasil)**. Pronto! 🎉
+
+### Como fica no jogo
+![Interface do jogo em português](assets/galeria1_cidade_ptbr.jpg)
 
 ---
 
