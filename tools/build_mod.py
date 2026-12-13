@@ -48,6 +48,7 @@ info = {
     "Description": {"English": "Tradução completa do Anno 1800 e DLCs para português do Brasil, feita comparando o inglês original com a localização oficial em espanhol, com glossário e revisão. Depois de ativar, escolha Português (Brasil) em Opções > Idioma."},
     "CreatorName": "leandrodaf",
     "CreatorContact": "https://github.com/leandrodaf/anno1800-ptbr",
+    "ModioResourceId": 6592069,
     "LoadAfterIds": ["*"],
 }
 json.dump(info, open(os.path.join(dest, 'modinfo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

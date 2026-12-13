@@ -6,6 +6,8 @@ Tradução **completa** do Anno 1800 para **português do Brasil**: jogo base, t
 
 ## ⬇️ [Clique aqui para baixar a tradução](https://github.com/leandrodaf/anno1800-ptbr/releases/latest/download/Traducao-PTBR-Anno1800.zip)
 
+**Jeito mais fácil:** inscreva-se no [mod.io](https://mod.io/g/anno-1800/m/traducao-ptbr-completa) (ou procure *Tradução PT-BR Completa* no menu **Mods** do jogo) — instala sozinho. Depois é só fazer os passos 4 e 5 abaixo.
+
 ---
 
 ## Como instalar (2 minutos)
