@@ -1,46 +1,101 @@
-# Anno 1800 — Tradução PT-BR
+# Anno 1800 em Português do Brasil 🇧🇷
 
-Tradução de fã do **Anno 1800** para **português do Brasil**: todos os ~58 mil textos do jogo (interface, campanha, missões, diálogos, jornais, itens e DLCs).
+Tradução **completa** do Anno 1800 para **português do Brasil**: jogo base, todas as DLCs, campanha, missões, diálogos, jornais, itens e menus. São **58.682 textos**, todos traduzidos.
 
-> O jogo não tem português oficial e a Ubisoft já disse que não vai adicionar. Este projeto preenche essa lacuna.
+## ⬇️ [Clique aqui para baixar a tradução](https://github.com/leandrodaf/anno1800-ptbr/releases/latest/download/Traducao-PTBR-Anno1800.zip)
 
-## Status
-✅ **v1.0.0** — 100% dos 58.682 textos do jogo (build Steam 16367353) traduzidos, revisados e validados. Em teste no jogo.
+---
+
+## Como instalar (2 minutos)
+
+### 1. Baixe o arquivo
+Clique no link acima. Vai baixar um arquivo chamado **`Traducao-PTBR-Anno1800.zip`**.
+
+### 2. Abra a pasta de mods do jogo
+- Aperte as teclas **Windows + R** no teclado.
+- Cole isto e aperte **Enter**:
+  ```
+  %USERPROFILE%\Documents\Anno 1800
+  ```
+- Vai abrir a pasta do Anno 1800. Se dentro dela **não tiver** uma pasta chamada **`mods`**, crie uma (botão direito → Novo → Pasta → nome `mods`).
+- Entre na pasta **`mods`**.
+
+> Não abriu? Abra o **Explorador de Arquivos** → **Documentos** → **Anno 1800**. (Se você usa OneDrive, a pasta Documentos pode estar dentro do OneDrive.)
+
+### 3. Coloque a tradução lá dentro
+Clique com o botão direito no arquivo `.zip` que você baixou → **Extrair tudo** → escolha a pasta **`mods`**.
+
+No fim tem que ficar assim:
+```
+Documentos
+└── Anno 1800
+    └── mods
+        └── Traducao-PTBR-Anno1800
+            ├── data
+            ├── modinfo.json
+            └── LEIA-ME.txt
+```
+⚠️ A pasta `Traducao-PTBR-Anno1800` tem que estar **direto** dentro de `mods` — não pode ficar uma pasta dentro de outra pasta com o mesmo nome.
+
+### 4. Ative no jogo
+1. Abra o Anno 1800.
+2. No menu principal, clique em **Mods**.
+3. Se pedir para ativar os mods / aceitar os termos, aceite.
+4. Ative **Tradução PT-BR completa**.
+5. **Feche o jogo e abra de novo.**
+
+### 5. Escolha o idioma
+Em **Opções → Idioma**, escolha **Português (Brasil)**. Pronto! 🎉
+
+---
+
+## Deu problema?
+
+| O que aconteceu | Solução |
+|---|---|
+| Continua tudo em inglês | Confira se o mod está **ativado** no menu **Mods** e se você **reiniciou** o jogo. Confira o idioma em Opções → Idioma. |
+| O mod não aparece no menu Mods | A pasta está no lugar errado. Veja o desenho do passo 3: `mods\Traducao-PTBR-Anno1800\modinfo.json`. |
+| Aparece misturado com outra tradução | **Desative outras traduções PT-BR** no menu Mods (por exemplo a da TupiCode). Só pode ter uma ativa. |
+| Não tem a opção "Português (Brasil)" | A tradução não carregou: volte ao passo 4. |
+| Steam Deck / Linux | A pasta fica dentro do Proton: `~/.local/share/Steam/steamapps/compatdata/916440/pfx/drive_c/users/steamuser/Documents/Anno 1800/mods` |
+
+Achou um texto errado, estranho ou em inglês? [Abra uma issue](https://github.com/leandrodaf/anno1800-ptbr/issues) dizendo onde aparece (de preferência com print).
+
+> Funciona só com o jogo original (Steam, Ubisoft Connect ou Epic) atualizado.
+
+---
+
+## Como a tradução foi feita
+O Anno 1800 não tem português oficial e a Ubisoft já disse que não vai adicionar. Por isso este projeto:
+
+- Traduziu cada texto comparando o **inglês original** com a **localização oficial em espanhol**, para entender o sentido real, o tom e o contexto, e só então escrever o equivalente natural em português do Brasil.
+- Usou um **glossário** de ~2.250 termos para que bens, prédios, populações e mecânicas tenham sempre o mesmo nome.
+- Passou cada parte por **tradução + revisão independente** e depois por uma **revisão de consistência** do jogo inteiro.
+- Conferiu tudo com um **validador automático**, para nenhuma variável, ícone ou formatação do jogo quebrar.
+- Não presume o gênero de quem joga.
 
 | Etapa | Números |
 |---|---|
-| Textos únicos traduzidos | 51.139 (de inglês + espanhol) |
-| Glossário | ~2.250 termos |
-| Correções da revisão independente | 2.031 |
-| Correções da passada de consistência | 1.306 (46 decisões em [`docs/CONSISTENCIA.md`](docs/CONSISTENCIA.md)) |
-| Erros de marcação (validador) | 0 |
+| Textos traduzidos | 58.682 (51.139 únicos) |
+| Termos no glossário | ~2.250 |
+| Correções da revisão | 2.031 |
+| Correções de consistência | 1.306 |
+| Erros de formatação | 0 |
 
-## Como funciona
-- Cada texto é traduzido comparando o **inglês original** com a **localização oficial em espanhol**, para entender o sentido real, o tom e o contexto.
-- Um **glossário** garante que bens, prédios, populações e mecânicas tenham sempre o mesmo nome.
-- Cada lote passa por **tradução + revisão independente**.
-- Um **validador automático** garante que nenhuma marcação do jogo (variáveis, ícones, quebras de linha, negrito) seja quebrada.
-- Guia de estilo: [`docs/GUIA.md`](docs/GUIA.md).
-
-## Instalação
-1. Coloque a pasta do mod em `Documentos/Anno 1800/mods/`.
-2. No menu principal, abra **Mods**, ative **Tradução PT-BR completa** e reinicie o jogo.
-3. Em Opções → Idioma, escolha **Português (Brasil)** (é o lugar do English; o mod traduz por cima dele).
-
-Desative outras traduções PT-BR — elas substituem os mesmos textos.
+Guia de estilo: [`docs/GUIA.md`](docs/GUIA.md) · Decisões de consistência: [`docs/CONSISTENCIA.md`](docs/CONSISTENCIA.md)
 
 ## Atualizações do jogo
-A tradução é guardada por GUID junto com a impressão digital do texto em inglês que foi traduzido. Quando o jogo muda, só os textos novos ou alterados são retraduzidos; o que estiver desatualizado aparece em inglês, nunca em branco. Ver [`docs/ATUALIZACAO.md`](docs/ATUALIZACAO.md).
+Se o jogo mudar algum texto, ele simplesmente aparece em inglês até a tradução ser atualizada. **Nada fica em branco e nada quebra.** Para quem mantém o projeto: [`docs/ATUALIZACAO.md`](docs/ATUALIZACAO.md).
 
-## Estrutura
+## Para desenvolvedores
 - `tools/` — extrator de arquivos RDA, validador, montador do mod, atualização incremental
+- `translations/` — a tradução (GUID → texto) e o glossário
 - `docs/` — guia de estilo e procedimentos
-- `translations/` — a tradução (GUID → texto em português) e o glossário
 
 Os textos originais do jogo **não** fazem parte deste repositório; são extraídos da sua própria instalação.
 
 ## Licença
 - Código (`tools/`): MIT.
-- Tradução (`translations/`, `docs/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR) — use e adapte citando a fonte, sem fins comerciais.
+- Tradução (`translations/`, `docs/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR) — pode usar e adaptar citando a fonte, sem fins comerciais.
 
-Anno 1800 é marca da Ubisoft. Projeto de fã, sem vínculo com a Ubisoft.
+Feito por [leandrodaf](https://github.com/leandrodaf). Anno 1800 é marca da Ubisoft; projeto de fã, sem vínculo com a Ubisoft.
