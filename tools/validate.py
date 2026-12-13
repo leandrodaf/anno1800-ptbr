@@ -3,6 +3,8 @@
 Uso: validate.py work/batches/bNNN.jsonl work/out/bNNN.json
 Saída: 'OK n/n' ou a lista de problemas (id: motivo). Código de saída 1 se houver problema."""
 import sys, json, re, collections
+# textos quebrados no EN do jogo (só o marcador); nesses casos a referência é o ES
+PLACEHOLDER = re.compile(r'Â§--\d+--Â§')
 
 def brackets(s):
     """Expressões [..] de nível superior, balanceadas."""
@@ -54,7 +56,8 @@ if __name__ == '__main__':
     for u in src:
         k = str(u['id'])
         if k not in out: probs.append(f'{k}: faltando'); continue
-        for m in check(u['en'], out[k]): probs.append(f'{k}: {m}')
+        ref = u['es'] if PLACEHOLDER.fullmatch(u['en'].strip()) and u['es'].strip() else u['en']
+        for m in check(ref, out[k]): probs.append(f'{k}: {m}')
     extra = set(out) - {str(u['id']) for u in src}
     if extra: probs.append(f'ids que não são deste lote: {sorted(extra)[:5]}')
     if probs:

@@ -1,18 +1,56 @@
 #!/usr/bin/env python3
-"""Gera o mod a partir do texts_english.xml ATUAL do jogo + memória de tradução.
-Só usa a tradução se a impressão digital do EN da memória bater com o EN atual (senão fica em inglês, nunca em branco).
-Uso: build_mod.py <pasta_do_mod>"""
+"""Gera o mod a partir da memória de tradução (translations/ptbr.json) e do texts_english.xml ATUAL do jogo.
+
+Formato: um único ModOp "add" em /TextExport/Texts com as entradas traduzidas. O jogo usa a última
+entrada de cada GUID, então a tradução sobrepõe o inglês; o que não estiver no mod continua em inglês
+(nunca fica em branco, mesmo depois de uma atualização do jogo).
+
+Só entra a tradução cuja impressão digital do EN bate com o EN atual (texto alterado pelo jogo
+fica em inglês até ser retraduzido).
+Uso: build_mod.py <pasta_do_mod> [versao]"""
 import sys, os, re, json, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
+from load import load
+
+H = lambda t: hashlib.sha1(t.encode('utf-8')).hexdigest()[:16]
+dest = sys.argv[1]
+version = sys.argv[2] if len(sys.argv) > 2 else '1.0.0'
 tm = {int(k): v for k, v in json.load(open('translations/ptbr.json', encoding='utf-8')).items()}
-t = open('src/texts_english.xml', encoding='utf-8').read()
+en = load('src/texts_english.xml')
+# Ajustes de apresentação aplicados só no mod (não são tradução de texto):
+# 17344 = nome do idioma "English" no menu de opções -> aparece como Português (Brasil).
+OVERRIDES = {17344: 'Português (Brasil)'}
 stat = {'pt': 0, 'en_desatualizado': 0, 'en_sem_traducao': 0}
-def rep(m):
-    g = int(m.group(2)); cur = m.group(3); v = tm.get(g)
-    if v and v['h'] == hashlib.sha1(cur.encode('utf-8')).hexdigest()[:16]: stat['pt'] += 1; return m.group(1) + v['pt'] + m.group(4)
-    stat['en_desatualizado' if v else 'en_sem_traducao'] += 1; return m.group(0)
-t = re.sub(r'(<Text>\s*<GUID>(\d+)</GUID>\s*<Text>)(.*?)(</Text>\s*</Text>)', rep, t, flags=re.S)
-out = os.path.join(sys.argv[1], 'data/config/gui/texts_english.xml')
+parts = []
+for g in sorted(en):
+    v = tm.get(g)
+    if g in OVERRIDES:
+        stat['pt'] += 1
+        parts.append(f'    <Text>\r\n      <GUID>{g}</GUID>\r\n      <Text>{OVERRIDES[g]}</Text>\r\n    </Text>\r\n')
+    elif v and v['h'] == H(en[g]):
+        stat['pt'] += 1
+        parts.append(f'    <Text>\r\n      <GUID>{g}</GUID>\r\n      <Text>{v["pt"]}</Text>\r\n    </Text>\r\n')
+    else:
+        stat['en_desatualizado' if v else 'en_sem_traducao'] += 1
+
+doc = ('<ModOps>\r\n  <ModOp Type="add" Path="/TextExport/Texts">\r\n'
+       + ''.join(parts) + '  </ModOp>\r\n</ModOps>\r\n')
+out = os.path.join(dest, 'data/config/gui/texts_english.xml')
 os.makedirs(os.path.dirname(out), exist_ok=True)
-open(out, 'w', encoding='utf-8', newline='').write(t)
-print(stat)
+open(out, 'w', encoding='utf-8', newline='').write(doc)
+
+info = {
+    "Anno": 7,
+    "Version": version,
+    "ModID": "traducao-ptbr-completa",
+    "Category": {"English": "Translation"},
+    "ModName": {"English": "Tradução PT-BR completa (Português do Brasil)"},
+    "Description": {"English": "Tradução completa do Anno 1800 e DLCs para português do Brasil, feita comparando o inglês original com a localização oficial em espanhol, com glossário e revisão. Deixe o idioma do jogo em English."},
+    "CreatorName": "Comunidade Anno 1800 PT-BR",
+    "LoadAfterIds": ["*"],
+}
+json.dump(info, open(os.path.join(dest, 'modinfo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+
+import xml.dom.minidom as minidom
+minidom.parse(out)
+print(stat, '| xml ok |', out)

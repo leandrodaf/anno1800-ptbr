@@ -9,7 +9,7 @@ pt = {}
 p = f'work/out/{b}.json'
 if os.path.exists(p): pt = json.load(open(p, encoding='utf-8'))
 text = ' '.join(u['en'] for u in src)
-hits = {k: v for k, v in gl.items() if re.search(r'(?<![A-Za-z])' + re.escape(k) + r'(?![A-Za-z])', text)}
+hits = {k: v for k, v in gl.items() if re.search(r'(?<![A-Za-z])' + re.escape(k) + r'(?![A-Za-z])', text, re.I)}
 if hits:
     print('=== GLOSSÁRIO (obrigatório) ===')
     for k in sorted(hits, key=str.lower): print(f'{k} => {hits[k]}')

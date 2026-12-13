@@ -43,3 +43,23 @@ Os colchetes viram nomes de bens, prédios, ilhas ou jogadores em tempo de execu
 ## Ortografia
 - Acordo Ortográfico vigente (ideia, voo, para, pelo). Acentuação correta sempre (ã, õ, ç, é, ê, á, â, í, ó, ô, ú, à).
 - Aspas: mantenha as do original.
+
+## Decisões da 1ª leva (valem para todo o jogo)
+- **Não presuma o gênero do jogador.** O jogador pode ser homem ou mulher. Ao falar com ele, prefira "você" e construções neutras ("Bem-vindo(a)" NÃO; prefira "Boas-vindas", "Que bom ver você"). Para tratamentos como Gov'nor/Guv/boss/sir/madam dirigidos ao jogador, use formas neutras ("chefia", "Excelência", ou reestruture a frase). Só use gênero quando o original fixar (ex.: "Madam" explícito).
+- **Nomes de prédios, bens e mecânicas no meio da frase vão em minúscula** ("construa um teatro de variedades", "o clube privado"), exceto nomes próprios e topônimos (Velho Mundo, Cabo Trelawney). Em títulos/rótulos isolados, só a primeira letra maiúscula.
+- Strings cujo EN é só `Â§--NNNNN--Â§`: se o ES tem o texto real (em espanhol, ou texto de jogo que o ES deixou em inglês), traduza a partir do ES mantendo exatamente as marcações do ES (o `validate.py` usa o ES como referência). Se o ES também é só o marcador, está vazio ou é nota interna de desenvolvedor (TODO, TBC, IDs, notas técnicas), mantenha igual ao EN.
+- Objetivos de missão: imperativo ("Entregue:", "Proteja:", "Recolha:"), não infinitivo.
+- Termos aprovados extras: Pyrphorians = piróforos; Bright Sands = Areias Brilhantes; Quest book = livro de missões.
+- Passada de consistência entre lotes: as decisões abaixo valem para todo o jogo; os detalhes e as buscas estão em `docs/CONSISTENCIA.md`.
+- **Edifício**, nunca "prédio", para building. **Taverna/taverneiro**, nunca "taberna".
+- **Populações e grupos no meio da frase em minúscula**: camponeses, operários, jornaleros, anciãos, piróforos etc. Maiúscula só em nome próprio único (Exposição Universal, Torre Horizonte, Porto de Madame Kahina, Conselho dos Anciãos).
+- **Títulos**: cargo antes de nome de personagem com maiúscula (Princesa Qing, Almirante Vicente Silva, Suma Sacerdotisa); cargo sozinho como vocativo em minúscula ("Sim, almirante."); parentesco em minúscula ("o tio Edvard").
+- **Tratamentos ao jogador**: Gov'nor/guv/boss/master = "chefia"; dear/dearie = "meu bem"; friend/old pal = "camarada" ou sem vocativo; Steward = "senescal" sem artigo masculino; governor (Enbesa) = "Excelência"; stranger/foreigner = "visitante".
+- **Objetivos**: imperativo. "Demolir" é defectivo: use "Derrube:". EITHER/OR = "OU:".
+- **Diplomacia**: party = "facção" (grupo de expedição = "grupo").
+- **Aspas**: aspas simples do EN continuam simples; a vírgula vai depois da aspa de fechamento.
+- **Morale é "o moral"** (masculino); "a moral" é ética.
+- **Nomes de DLC e pacotes em caixa de título** ("Pacote Zona de Pedestres", "Sementes da Mudança"); DLC é masculino ("o DLC").
+- **Rótulos "All X"** (alvos de efeito de item) são traduzidos ("Todos os bares"), mesmo que o ES os deixe em inglês.
+- **Prosperity (ilha) sem artigo**: "a ilha Prosperidade", "contrato de Prosperidade".
+- **Verbetes de interface no glossário valem só no seu sentido** (Mate, Survey, Oil, Ash, Diver, Crane, Swift, Collapse, Fire, Skin, Angry...). Em prosa, traduza pelo sentido real.
