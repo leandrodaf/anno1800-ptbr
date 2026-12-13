@@ -45,8 +45,9 @@ info = {
     "ModID": "traducao-ptbr-completa",
     "Category": {"English": "Translation"},
     "ModName": {"English": "Tradução PT-BR completa (Português do Brasil)"},
-    "Description": {"English": "Tradução completa do Anno 1800 e DLCs para português do Brasil, feita comparando o inglês original com a localização oficial em espanhol, com glossário e revisão. Deixe o idioma do jogo em English."},
-    "CreatorName": "Comunidade Anno 1800 PT-BR",
+    "Description": {"English": "Tradução completa do Anno 1800 e DLCs para português do Brasil, feita comparando o inglês original com a localização oficial em espanhol, com glossário e revisão. Depois de ativar, escolha Português (Brasil) em Opções > Idioma."},
+    "CreatorName": "leandrodaf",
+    "CreatorContact": "https://github.com/leandrodaf/anno1800-ptbr",
     "LoadAfterIds": ["*"],
 }
 json.dump(info, open(os.path.join(dest, 'modinfo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
