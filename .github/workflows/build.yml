@@ -1,0 +1,140 @@
+name: Build
+
+# Gera o mod a partir da memória de tradução e monta os zips de lançamento.
+# Em push e pull request: só confere e guarda os zips como artefato.
+# Em tag v* (por exemplo v1.0.1): cria a release do GitHub e envia o zip ao mod.io.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "tools/**"
+      - "translations/**"
+      - "assets/logo.jpg"
+      - "assets/LEIA-ME.txt"
+      - "VERSION"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "tools/**"
+      - "translations/**"
+      - "assets/logo.jpg"
+      - "assets/LEIA-ME.txt"
+      - "VERSION"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Enviar ao mod.io o zip de uma release que já existe (por exemplo v1.0.1). Vazio: só gera o build."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Conferir a versão
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v="$(cat VERSION)"
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::A tag é $GITHUB_REF_NAME, mas o arquivo VERSION diz $v. Mude o VERSION antes de criar a tag."
+            exit 1
+          fi
+
+      - name: Gerar o mod (só com o índice, sem arquivos do jogo)
+        run: python -I tools/build_mod.py build/mod
+
+      - name: Conferir e empacotar
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            python -I tools/empacota.py build/mod --versao "${GITHUB_REF_NAME#v}"
+          else
+            python -I tools/empacota.py build/mod
+          fi
+          sha256sum dist/release/*.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: traducao-ptbr
+          path: dist/release/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: traducao-ptbr
+          path: dist
+
+      - name: Criar a release (ou atualizar os zips, se ela já existir)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notas="notas/${GITHUB_REF_NAME}.md"
+          [ -f "$notas" ] || notas=/dev/null
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip \
+              --title "Tradução PT-BR completa ${GITHUB_REF_NAME}" \
+              --notes-file "$notas" \
+              --verify-tag
+          fi
+
+  # Envia o zip do mod.io da release ao mod.io como a versão ativa do mod.
+  # Roda depois da release em cada tag v*, ou à mão (Run workflow com o campo tag) para uma release que já existe.
+  # Precisa do segredo MODIO_TOKEN do environment mod.io (token de escrita do dono do mod, criado em
+  # https://mod.io/me/access). Sem o segredo, avisa e não falha. Se a versão já estiver no mod.io, não envia de novo.
+  modio:
+    needs: release
+    if: >-
+      !cancelled() &&
+      ((startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success') ||
+       (github.event_name == 'workflow_dispatch' && inputs.tag != ''))
+    runs-on: ubuntu-24.04
+    environment: mod.io
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Baixar o zip e as notas da release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release download "$TAG" --pattern "*-modio.zip" --dir dist
+          gh release view "$TAG" --json body --jq .body > notas.md
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Enviar ao mod.io
+        env:
+          MODIO_TOKEN: ${{ secrets.MODIO_TOKEN }}
+        run: |
+          if [ -z "$MODIO_TOKEN" ]; then
+            echo "::warning::Sem o segredo MODIO_TOKEN: o zip não foi enviado ao mod.io."
+            exit 0
+          fi
+          python3 -I tools/modio.py dist/*-modio.zip --versao "${TAG#v}" --changelog notas.md

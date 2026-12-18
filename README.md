@@ -106,3 +106,13 @@ Os textos originais do jogo **não** fazem parte deste repositório; são extra�
 - Tradução (`translations/`, `docs/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR) — pode usar e adaptar citando a fonte, sem fins comerciais.
 
 Feito por [leandrodaf](https://github.com/leandrodaf). Anno 1800 é marca da Ubisoft; projeto de fã, sem vínculo com a Ubisoft.
+
+## Para quem mantém: como sai uma versão nova
+Tudo automático pelo GitHub Actions ([build.yml](.github/workflows/build.yml)):
+
+1. Atualize a tradução (veja [docs/ATUALIZACAO.md](docs/ATUALIZACAO.md)) e rode `python3 -I tools/build_mod.py build/mod`.
+2. Mude o arquivo `VERSION` e escreva as notas em `notas/vX.Y.Z.md`.
+3. Commit e tag: `git tag -a vX.Y.Z -m "Tradução PT-BR vX.Y.Z" && git push origin main vX.Y.Z`.
+
+O Actions gera o mod só com o repositório (o texto em inglês do jogo não fica aqui: `translations/en_index.json` guarda apenas a impressão digital de cada texto), confere, cria a release com os dois zips e envia o zip ao [mod.io](https://mod.io/g/anno-1800/m/traducao-ptbr-completa) como versão ativa. O token do mod.io fica no segredo `MODIO_TOKEN` do environment `mod.io` e expira; quando o envio falhar com 401, gere outro em https://mod.io/me/access e rode `gh secret set MODIO_TOKEN --env mod.io --repo leandrodaf/anno1800-ptbr`.
+

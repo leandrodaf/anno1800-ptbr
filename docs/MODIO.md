@@ -6,8 +6,7 @@
 Anno 1800 100% em português do Brasil: jogo base e todas as DLCs, 58.682 textos traduzidos do inglês com apoio da localização oficial em espanhol, com glossário, revisão e zero erros de formatação.
 
 **Tags:** Addon / Misc + English (idioma onde atua)
-**Versão do arquivo:** 1.0.0
-**Notas da versão:** Primeira versão: 100% dos textos (build Steam 16367353).
+**Arquivos e versões:** enviados automaticamente pelo GitHub Actions em cada tag `v*` (notas em `notas/`). Mod 6592069 no mod.io.
 
 **Descrição:**
 

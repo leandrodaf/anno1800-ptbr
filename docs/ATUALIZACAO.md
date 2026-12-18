@@ -10,6 +10,9 @@ A tradução fica em `translations/ptbr.json`: para cada GUID, a impressão digi
    - **novos**: traduzir do zero;
    - **removidos**: ficam na memória (inofensivo).
 3. Traduzir/revisar os lotes `work/update/u*.jsonl` (mesmo GUIA e glossário) gerando `work/update/out/uNNN.json` = `{GUID: pt}`; validar com `tools/validate.py`.
-4. `python3 -I tools/update.py apply` e depois `python3 -I tools/build_mod.py "dist/[Tradução] PT-BR"`.
+4. `python3 -I tools/update.py apply` e depois `python3 -I tools/build_mod.py build/mod` (isso também regrava `translations/en_index.json`, o índice que o GitHub usa).
+5. Lançar: mude o `VERSION`, escreva `notas/vX.Y.Z.md`, faça commit (incluindo `translations/`) e crie a tag:
+   `git tag -a vX.Y.Z -m "Tradução PT-BR vX.Y.Z" && git push origin main vX.Y.Z`.
+   O GitHub Actions gera o mod, cria a release com os zips e envia ao mod.io sozinho.
 
 Garantia: o `build_mod.py` só usa uma tradução se o inglês guardado for **idêntico** ao inglês atual. O que estiver desatualizado ou ausente aparece em inglês, nunca em branco nem com sentido errado.

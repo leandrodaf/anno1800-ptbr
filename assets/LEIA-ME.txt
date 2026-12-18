@@ -1,0 +1,14 @@
+TRADUÇÃO PT-BR COMPLETA - ANNO 1800
+===================================
+
+1. Esta pasta (Traducao-PTBR-Anno1800) tem que ficar dentro de:
+      Documentos\Anno 1800\mods\
+   (se a pasta "mods" não existir, crie)
+
+2. Abra o jogo. No menu principal clique em "Mods",
+   ative "Tradução PT-BR completa" e reinicie o jogo.
+
+3. Em Opções > Idioma, escolha "Português (Brasil)".
+
+Dúvidas e erros de tradução:
+https://github.com/leandrodaf/anno1800-ptbr
